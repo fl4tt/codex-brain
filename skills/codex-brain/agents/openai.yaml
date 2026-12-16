@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Brain"
+  short_description: "Resume projects with compact local memory"
+  default_prompt: "Use $codex-brain to resume this project and check what changed."
