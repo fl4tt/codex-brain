@@ -125,6 +125,8 @@ If an interrupted write leaves a lock behind, first check that no other process 
 
 Run `node --test tests/brain.test.mjs` from the repository root. The tests use temporary directories and require Git.
 
+For GitHub Actions, copy the [optional workflow template](docs/tests.yml.example) to `.github/workflows/tests.yml` in a repository where you have workflow permissions. It runs the tests on Linux and Windows with Node.js 22 and 24.
+
 ## Contributing
 
 Found a missing note or an unexpected match? [Open an issue](https://github.com/fl4tt/codex-brain/issues/new) with a small synthetic example, the mode, the query, and the expected result. Keep private project notes out of reports.
