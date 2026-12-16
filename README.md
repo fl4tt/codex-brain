@@ -1,71 +1,83 @@
 # Codex Brain
 
-**Yeni sohbette projeye kaldığın yerden devam et.** Codex Brain, proje kararlarını, açık işleri ve önemli dosya yollarını kısa yerel notlarda tutan bir Codex skill’idir. Bir sonraki görevde önce ilgili notları ve değişen dosya adlarını getirir.
+**Pick up where you left off in a new Codex chat.** Codex Brain saves project decisions, open tasks, and key file paths in local Markdown files. When you resume work, it brings up relevant notes and shows which files have changed.
 
-## Kurulum
+## Installation
 
-Node.js 22 veya daha yeni bir sürüm kullan. Git isteğe bağlıdır. Paket bağımlılığı yoktur. İndirdiğin klasörde çalıştır.
+Use Node.js 22 or later. Git is optional for everyday use. There are no package dependencies.
+
+Run this command from the downloaded repository folder.
 
 ```sh
 node install.mjs
 ```
 
-Kurucu yalnızca üç skill dosyasını [Codex kullanıcı dizinine](https://developers.openai.com/codex/skills/) (`~/.agents/skills/codex-brain`) kopyalar. Mevcut kurulumu korur. Güncellemek için önce eski skill klasörünü başka bir yere taşı. Skill listede görünmezse Codex’i yeniden başlat.
+The installer copies three files to your [Codex skills directory](https://developers.openai.com/codex/skills/) at `~/.agents/skills/codex-brain`. It preserves existing installations. To upgrade, move the old skill folder elsewhere and run the installer again. If the skill doesn't appear in Codex, restart Codex.
 
-## İlk deneme
+## Try it in two chats
 
-Proje klasöründe Codex’e yaz.
+Open your project in Codex and ask it to save the essentials.
 
-> $codex-brain Bu proje için hafıza oluştur. Giriş noktalarını ve test komutunu kaydet. Sonraki iş arama sayfasını hızlandırmak.
+> $codex-brain Set up memory for this project. Save the entry points and the test command. Our next task is to speed up the search page.
 
-Yeni bir sohbette aynı klasörü aç.
+Start a new chat in the same project folder.
 
-> $codex-brain Eco modunda arama sayfası için kaldığımız yeri ve son değişiklikleri özetle.
+> $codex-brain Use eco mode to summarize where we left off on the search page and what's changed since then.
 
-Bir görev tamamlandığında şu komutu da kullanabilirsin.
+When you finish a task, save a checkpoint.
 
-> $codex-brain Biten işleri kaldır, test sonucunu ve bir sonraki adımı kaydet.
+> $codex-brain Remove completed tasks and save the test result and next step.
 
-Özetleri Codex, skill etkin olduğu görevlerde oluşturur. Yardımcı betik arka planda çalışmaz, sohbet geçmişine erişmez ve oturum kapanışını izlemez. Önceki sohbetten yalnızca kaydedilen notlar taşınır.
+Codex writes summaries while the skill is active. The helper has no background process, access to chat history, or trigger when a session ends. Only saved notes carry over between chats.
 
-## Bağlam bütçesi
+## Context budgets
 
-| Mod | Yaklaşık token | En fazla UTF-8 bayt | Kullanım |
+| Mode | Estimated tokens | Maximum UTF-8 bytes | Best for |
 | --- | ---: | ---: | --- |
-| eco | 400 | 1.200 | Hızlı devam |
-| balanced | 1.000 | 3.000 | Varsayılan |
-| deep | 2.500 | 7.500 | Birden çok modüle yayılan işler |
+| eco | 400 | 1,200 | Quick handoffs |
+| balanced | 1,000 | 3,000 | Everyday work (default) |
+| deep | 2,500 | 7,500 | Tasks spanning multiple modules |
 
-Sınır yalnızca `context` çıktısına uygulanır. Üç bayt bir token kabul edilir. Gerçek token sayısı metne ve modele göre değişir. Skill talimatları, diğer araçlar ve yanıtlar ayrıca bağlam kullanır. Sabit bir tasarruf oranı yoktur.
+The budget applies only to the output of `context`. The helper estimates one token per three UTF-8 bytes. Actual token counts vary by text and model. Skill instructions, other tool output, and responses also consume context. Token savings vary by task.
 
-Son kayıt ve Git durumu önceliklidir. Anahtar sözcükler eşleşen notları yukarı taşır. Uzun son kayıt kısaltılabilir. `Skipped lines` görünürse daha belirgin sözcükler dene veya bütçeyi artır. `.codex-brain/config.json` içinde `mode`, `budgets` (mod başına 64–50000) ve `keepChanges` (1–500, varsayılan 12) düzenlenebilir.
+The helper prioritizes the latest checkpoint and Git information. Keywords move matching notes higher in the results. Long checkpoints may be shortened. If you see `Skipped lines`, try more specific keywords or increase the budget.
 
-## Komut satırı
+Edit `.codex-brain/config.json` to change the defaults.
 
-Aşağıdaki PowerShell örneğini hedef proje kökünde çalıştır. macOS ve Linux için ilk satırı `brain="$HOME/.agents/skills/codex-brain/scripts/brain.mjs"` olarak değiştir.
+| Setting | Allowed values | Default |
+| --- | --- | --- |
+| `mode` | `eco`, `balanced`, `deep` | `balanced` |
+| `budgets` | 64 to 50,000 estimated tokens per mode | See the table above |
+| `keepChanges` | 1 to 500 checkpoints | 12 |
+
+## Command line
+
+Run this PowerShell example from the root of your project. For Bash or Zsh, replace the first line with `brain="$HOME/.agents/skills/codex-brain/scripts/brain.mjs"`.
 
 ```powershell
 $brain = "$HOME/.agents/skills/codex-brain/scripts/brain.mjs"
 node "$brain" init
-node "$brain" add MEMORY "Test komutu npm test"
-node "$brain" add MAP "src/search.ts — arama giriş noktası"
-node "$brain" add DECISIONS "Çevrimdışı kullanım için yerel indeks"
-node "$brain" add TASKS "Boş sorgu testi ekle"
-node "$brain" context eco "arama"
-node "$brain" remove TASKS "Boş sorgu testi ekle"
-node "$brain" checkpoint "Boş sorgu testi geçti. Sırada performans ölçümü var."
+node "$brain" add MEMORY "Run tests with npm test"
+node "$brain" add MAP "src/search.ts — search entry point"
+node "$brain" add DECISIONS "Use a local index for offline search"
+node "$brain" add TASKS "Add a test for empty queries"
+node "$brain" context eco "search"
+node "$brain" remove TASKS "Add a test for empty queries"
+node "$brain" checkpoint "The empty query test passed. Next, measure search performance."
 node "$brain" clean
 ```
 
-Her bölüm aynı isimli bir Markdown dosyasıdır. Her notu tek satırda tut. `remove` tam metni eşleştirir. `clean` aynı satırları tekilleştirir ve CHANGES geçmişini ayarlanan sayıya indirir. Bir kesinti sonrası kilit kalırsa çalışan başka bir yazıcı olmadığını doğrulayıp yalnızca `.codex-brain/.lock` dosyasını kaldır.
+Each section has a matching Markdown file, such as `TASKS.md`. Keep each note on one line. The `remove` command requires an exact match. The `clean` command removes duplicate lines and trims `CHANGES.md` to the configured history limit.
 
-## Gizlilik ve sınırlar
+If an interrupted write leaves a lock behind, first check that no other process is writing to the project memory. Then remove only `.codex-brain/.lock`.
 
-- Notlar proje içindeki `.codex-brain/` klasöründe düz metindir. İçindeki `.gitignore` yeni dosyaları normal Git eklemelerinden korur. Önceden izlenen dosyaları veya zorla eklemeyi engellemez.
-- Betik ağ çağrısı yapmaz. Codex’e getirilen notlar ve dosya adları model bağlamına girer. Gizli bilgi kaydetme. Başkasından gelen notları doğrula.
-- Git varsa son kaydın commit’i ile güncel HEAD arasındaki yollar ve mevcut çalışma ağacındaki değişiklikler listelenir. Commit edilmemiş değişikliklerin önceki içerikleri saklanmaz. Git yoksa yalnızca notlar kullanılır.
-- Skill’i kaldırmak için kurulan klasörü kaldır. Proje hafızaları ayrı kalır. Bir projeyi sıfırlamak için önce o projenin hafıza klasörünü yedekleyip proje dışına taşı.
+## Privacy and limitations
 
-## Test
+- Notes are plain text files in your project's `.codex-brain/` folder. Its own `.gitignore` keeps new files out of ordinary Git staging. Already tracked files and forced additions are exceptions.
+- The helper makes no network requests. Notes and file names retrieved by Codex enter the model's context. Keep secrets out of notes and verify any notes you receive from others.
+- With Git available, the helper lists paths that changed between the last checkpoint's commit and the current `HEAD`, along with pending changes in the working tree. It doesn't save snapshots of uncommitted edits. Without Git, you can still use saved notes.
+- To uninstall the skill, remove its installation folder. Each project keeps its own memory. To reset a project, back up its `.codex-brain/` folder and move it outside the project.
 
-Kaynak klasöründe `node --test tests/brain.test.mjs` çalıştır. Testler geçici klasörler kullanır ve Git gerektirir.
+## Tests
+
+Run `node --test tests/brain.test.mjs` from the repository root. The tests use temporary directories and require Git.
