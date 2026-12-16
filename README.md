@@ -1,5 +1,7 @@
 # Codex Brain
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Pick up where you left off in a new Codex chat.** Codex Brain saves project decisions, open tasks, and key file paths in local Markdown files. When you resume work, it brings up relevant notes and shows which files have changed.
 
 ## Installation
@@ -81,3 +83,7 @@ If an interrupted write leaves a lock behind, first check that no other process 
 ## Tests
 
 Run `node --test tests/brain.test.mjs` from the repository root. The tests use temporary directories and require Git.
+
+## License
+
+Copyright (c) 2026 fl4tt. Released under the [MIT License](LICENSE).
