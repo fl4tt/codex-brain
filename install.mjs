@@ -12,7 +12,8 @@ if (lstatSync(target,{throwIfNoEntry:false})) {
 } else {
   mkdirSync(parent,{recursive:true});
   mkdirSync(target);
-  for (const name of ['SKILL.md','agents/openai.yaml','scripts/brain.mjs'])
+  cpSync(join(source,'..','..','LICENSE'),join(target,'LICENSE'));
+  for (const name of ['SKILL.md','agents/openai.yaml','scripts/brain.mjs','assets/logo.svg'])
     cpSync(join(source,name),join(target,name),{recursive:true,force:false,errorOnExist:true});
   console.log('Installed at '+target);
 }

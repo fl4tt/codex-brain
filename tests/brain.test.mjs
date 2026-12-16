@@ -85,3 +85,17 @@ test('reject invalid sections, multiline notes, invalid config and linked files'
   fs.writeFileSync(file('config.json'),'{}');
   assert.throws(()=>brain('context'));
 });
+test('installer includes the logo and license and preserves an existing skill',t=>{
+  const home=fs.mkdtempSync(path.join(os.tmpdir(),'brain install '));
+  t.after(()=>fs.rmSync(home,{recursive:true,force:true}));
+  const target=path.join(home,'.agents','skills','codex-brain');
+  const install=()=>execFileSync(process.execPath,[fileURLToPath(new URL('../install.mjs',import.meta.url))],
+    {env:{...process.env,HOME:home,USERPROFILE:home},stdio:'pipe'});
+  install();
+  for (const name of ['LICENSE','assets/logo.svg','SKILL.md','agents/openai.yaml','scripts/brain.mjs'])
+    assert.ok(fs.statSync(path.join(target,name)).isFile());
+  const marker=path.join(target,'SKILL.md');
+  fs.writeFileSync(marker,'customized');
+  assert.throws(install);
+  assert.equal(fs.readFileSync(marker,'utf8'),'customized');
+});

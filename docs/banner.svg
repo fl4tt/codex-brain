@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Codex Brain — Pick up where you left off.">
+<defs>
+  <linearGradient id="bg"><stop stop-color="#0b1221"/><stop offset="1" stop-color="#1c1b39"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#9891cf" opacity=".28"/></pattern>
+</defs>
+<rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+<rect x="790" width="410" height="300" fill="url(#grid)"/>
+<g transform="translate(52 54) scale(1.5)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+  <path stroke="#63f2c3" d="M56 106H42L17 81V47L42 22H56V51L42 65H17M56 106V82L42 68"/>
+  <path stroke="#a89aff" d="M72 22H86L111 47V81L86 106H72V77L86 63H111M72 22V46L86 60"/>
+  <circle cx="56" cy="106" r="5" fill="#63f2c3"/><circle cx="72" cy="22" r="5" fill="#a89aff"/>
+</g></g>
+<g font-family="Segoe UI,Helvetica,Arial,sans-serif">
+<text x="276" y="98" font-size="19" font-weight="bold" letter-spacing="4" fill="#63f2c3">LOCAL PROJECT MEMORY</text>
+<text x="272" y="174" font-size="74" font-weight="bold" letter-spacing="-3" fill="#fafbff">Codex Brain</text>
+<text x="276" y="224" font-size="30" fill="#c2cbe1">Pick up where you left off.</text>
+</g>
+<g fill="#171a32" stroke-width="3" stroke-linejoin="round">
+<path d="M850 193l140-64 140 64-140 64z" stroke="#7567c6"/>
+<path d="M850 150l140-64 140 64-140 64z" stroke="#aa9aff"/>
+<path d="M850 107l140-64 140 64-140 64z" stroke="#63f2c3"/>
+<path d="M933 105l33 15 74-34" stroke="#63f2c3" stroke-width="8" fill="none" stroke-linecap="round"/>
+</g></svg>
